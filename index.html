@@ -1,0 +1,133 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>For my silly goose x (don't judge this is my first time lol)</title>
+<style>
+* { box-sizing: border-box; margin: 0; padding: 0; }
+body { font-family: system-ui, sans-serif; background: #cfe9ff; min-height: 100vh; display: flex; align-items: center; justify-content: center; color: #333; }
+.page { text-align: center; padding: 20px; }
+h1 { margin-bottom: 30px; color: #003366; text-shadow: 0 2px 6px rgba(0,0,0,0.15); }
+
+/* Envelope container */
+.envelope-wrapper { display: flex; align-items: center; justify-content: center; }
+.envelope { position: relative; width: 300px; height: 200px; cursor: pointer; perspective: 1000px; }
+
+/* Envelope parts */
+.envelope-back { position: absolute; inset: 0; background: #1e4fa8; border-radius: 10px; box-shadow: 0 10px 25px rgba(0,0,0,0.25); }
+.envelope-front { position: absolute; inset: 0; transform-style: preserve-3d; }
+.envelope-body { position: absolute; bottom: 0; left: 0; right: 0; height: 70%; background: #1e4fa8; border-radius: 0 0 10px 10px; border: 2px solid #163d82; }
+.envelope-flap { position: absolute; top: 0; left: 0; right: 0; height: 60%; background: #1e4fa8; border-radius: 10px 10px 0 0; border: 2px solid #163d82; border-bottom: none; transform-origin: top center; transform: rotateX(0deg); transition: transform 0.7s ease; z-index: 3; }
+
+/* Letter */
+.letter {
+  position: absolute;
+  left: 50%;
+  bottom: 10px;
+  transform: translateX(-50%) translateY(0) scale(0.9);
+  width: 90%;
+  max-width: 500px;
+  background: #fffdf8;
+  border-radius: 8px;
+  padding: 20px;
+  box-shadow: 0 10px 25px rgba(0,0,0,0.25);
+  opacity: 0;
+  transition: transform 0.5s ease, opacity 0.5s ease;
+  z-index: 2;
+  overflow: hidden;
+}
+.letter-content h2 { margin-bottom: 10px; color: #d6336c; }
+.letter-content p { margin-bottom: 10px; line-height: 1.4; }
+
+/* Open animation — flatter horizontal unfold */
+.envelope.open .envelope-flap { transform: rotateX(-150deg); }
+.envelope.open .letter {
+  opacity: 1;
+  transform: translateX(-50%) translateY(-50px) scale(1.05);
+}
+
+/* Hearts */
+.heart { position: fixed; width: 20px; height: 20px; background: #8b0000; transform: rotate(45deg); pointer-events: none; z-index: 999; animation: explodeOut 1.2s ease-out forwards; }
+.heart::before, .heart::after { content: ""; position: absolute; width: 20px; height: 20px; background: #8b0000; border-radius: 50%; }
+.heart::before { top: -10px; left: 0; }
+.heart::after { left: -10px; top: 0; }
+
+@keyframes explodeOut {
+  0% { opacity: 1; transform: translate(0,0) scale(1) rotate(45deg); }
+  100% { opacity: 0; transform: translate(var(--dx), var(--dy)) scale(1.8) rotate(45deg); }
+}
+
+.hint { margin-top: 25px; color: #003366; font-size: 0.95rem; }
+
+/* Mobile */
+@media (max-width: 480px) {
+  .envelope { width: 260px; height: 170px; }
+  .envelope.open .letter { transform: translateX(-50%) translateY(-40px) scale(1.03); }
+}
+</style>
+</head>
+<body>
+<div class="page">
+  <h1>For my silly goose x (don't judge this is my first time lol)</h1>
+  <div class="envelope-wrapper">
+    <div class="envelope" id="envelope">
+      <div class="envelope-back"></div>
+      <div class="envelope-front">
+        <div class="envelope-flap"></div>
+        <div class="envelope-body"></div>
+      </div>
+      <div class="letter" id="letter">
+        <div class="letter-content">
+          <h2>Hi Raagav baby,</h2>
+          <p>ugh look at u making me try new things haha. one of my favourite things about you (amongst sexiness, sweetness etc🙄) is how smart and ambitious you are — it drives me wild ;)</p>
+          <p>you were the most unexpected part of this new year, and I'm unbearably excited to continue getting to know you.</p>
+          <p>Yours,<br>S xx</p>
+        </div>
+      </div>
+    </div>
+  </div>
+  <p class="hint">Click the envelope to open it.</p>
+</div>
+
+<script>
+const envelope = document.getElementById("envelope");
+let isOpen = false;
+
+envelope.addEventListener("click", () => {
+  isOpen = !isOpen;
+  envelope.classList.toggle("open", isOpen);
+  burstHearts();
+});
+
+function burstHearts() {
+  const heartCount = 35;
+  for (let i = 0; i < heartCount; i++) {
+    createHeart();
+  }
+}
+
+function createHeart() {
+  const heart = document.createElement("div");
+  heart.classList.add("heart");
+
+  const rect = envelope.getBoundingClientRect();
+  const centerX = rect.left + rect.width / 2;
+  const centerY = rect.top + rect.height / 2;
+
+  heart.style.left = centerX + "px";
+  heart.style.top = centerY + "px";
+
+  // Random angle in radians
+  const angle = Math.random() * 2 * Math.PI;
+  // Random distance for explosion
+  const distance = 80 + Math.random() * 60;
+
+  heart.style.setProperty("--dx", Math.cos(angle) * distance + "px");
+  heart.style.setProperty("--dy", Math.sin(angle) * distance + "px");
+
+  document.body.appendChild(heart);
+  setTimeout(() => heart.remove(), 1200);
+}
+</script>
+</body>
+</html>
